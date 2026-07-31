@@ -9,9 +9,9 @@ Thank you for your interest in contributing! This document covers everything you
 | Tool | Minimum version |
 |------|----------------|
 | Java | 21 |
-| Maven | 3.9 |
 
-No other tools required. GPG is only needed for publishing releases (maintainers only).
+No other tools required — this repo ships a Maven wrapper (`./mvnw`) that downloads and pins
+Maven 3.9.16 automatically. GPG is only needed for publishing releases (maintainers only).
 
 ---
 
@@ -23,23 +23,30 @@ git clone https://github.com/usmanakram232/log-assert.git
 cd log-assert
 
 # Compile and run all tests
-mvn test
+./mvnw test
 
 # Full build (includes sources + javadoc jars)
-mvn package
+./mvnw package
 
 # Auto-format source code (Google Java Format)
-mvn fmt:format
+./mvnw fmt:format
 
 # Check formatting without modifying files
-mvn fmt:check
+./mvnw fmt:check
 ```
 
-Tests must pass before every commit:
+Full local verification — this is exactly what CI runs:
+
+```bash
+./mvnw --batch-mode verify fmt:check -P '!release'
 ```
-Tests run: 90, Failures: 0, Errors: 0, Skipped: 0
-BUILD SUCCESS
-```
+
+The `-P '!release'` flag is required for `verify`/`release:prepare` — without it Maven activates
+GPG signing and Central publishing, which fail unless a GPG key and `settings-central.xml` are
+present. Plain `./mvnw test` and `./mvnw package` do not need the flag.
+
+Tests must pass before every commit — `BUILD SUCCESS` with `Failures: 0, Errors: 0, Skipped: 0`.
+(The exact test count changes as coverage grows; don't hardcode it in commit messages or docs.)
 
 ---
 
@@ -47,7 +54,7 @@ BUILD SUCCESS
 
 This project uses **Google Java Format** enforced by `fmt-maven-plugin`.
 
-- Run `mvn fmt:format` before committing — CI will fail on format violations.
+- Run `./mvnw fmt:format` before committing — CI will fail on format violations.
 - Java 21: use `switch` expressions, records, `var` where they improve clarity.
 - No Lombok. No code generation.
 - `Optional` in return positions instead of `null` (except `LogCaptorStore` internals).
@@ -71,8 +78,8 @@ This project uses **Google Java Format** enforced by `fmt-maven-plugin`.
 
 Before opening a PR, verify:
 
-- [ ] `mvn test` → `BUILD SUCCESS`, 90 tests passing
-- [ ] `mvn fmt:check` → `BUILD SUCCESS`
+- [ ] `./mvnw test` → `BUILD SUCCESS`, 0 failures
+- [ ] `./mvnw fmt:check` → `BUILD SUCCESS`
 - [ ] New public methods have Javadoc
 - [ ] New behaviour has corresponding tests (both happy path and failure path with exact message assertions)
 - [ ] No new `compile`-scope non-optional dependencies without discussion
@@ -96,6 +103,7 @@ Some known enhancements tracked for future versions:
 ```
 src/main/java/io/github/logassert/
 ├── core/          Pure-Java API — no framework dependencies
+├── assertj/       Fluent AssertJ-style DSL — main user entrypoint
 ├── jboss/         JBoss Log Manager adapter
 └── junit5/        JUnit 5 extension + annotations
 

@@ -56,7 +56,7 @@ Other approaches to log assertion in the JBoss/Quarkus ecosystem:
 <dependency>
   <groupId>io.github.usmanakram232</groupId>
   <artifactId>log-assert</artifactId>
-  <version>1.0.0</version>
+  <version>1.0.2</version>
   <scope>test</scope>
 </dependency>
 ```
@@ -230,6 +230,7 @@ assertThat(entries) ...
 | Method | Description |
 |--------|-------------|
 | `atLevel(Level level)` | Keep only entries at exactly the given SLF4J level. |
+| `atLevelAtLeast(Level minimum)` | Keep only entries at `minimum` severity or higher. |
 | `fromLogger(Class<?> clazz)` | Keep only entries whose logger name starts with `clazz.getName()`. |
 | `fromLogger(String prefix)` | Keep only entries whose logger name starts with `prefix`. |
 | `containingMessage(String substring)` | Keep only entries whose formatted message contains `substring` (case-sensitive). |
@@ -286,6 +287,7 @@ Filters return a **new** `LogsAssert` over the narrowed list and do not mutate t
 |--------|-------------|
 | `hasThrowable(Class<? extends Throwable> type)` | Assert a throwable was captured and its class equals `type`. |
 | `hasThrowableWithMessage(String message)` | Assert a throwable was captured and its message equals `message`. |
+| `hasThrowableWithMessageContaining(String substring)` | Assert a throwable was captured and its message contains `substring`. |
 | `hasNoThrowable()` | Assert no throwable was attached to this log entry. |
 
 ---
