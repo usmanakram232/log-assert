@@ -40,11 +40,11 @@ Other approaches to log assertion in the JBoss/Quarkus ecosystem:
 | Dependency | Minimum version |
 |-----------|----------------|
 | Java | 21 |
-| JUnit 5 (`junit-jupiter`) | 5.10+ |
+| JUnit (`junit-jupiter`) | 5.10+ (CI runs 5.10.0 and 6.1.3) |
 | AssertJ | 3.24+ |
 | JBoss Log Manager | 3.0+ |
 | SLF4J | 2.0+ |
-| Quarkus *(optional)* | 3.x |
+| Quarkus *(optional)* | 3.x, 4.x |
 
 ---
 
@@ -56,7 +56,7 @@ Other approaches to log assertion in the JBoss/Quarkus ecosystem:
 <dependency>
   <groupId>io.github.usmanakram232</groupId>
   <artifactId>log-assert</artifactId>
-  <version>1.0.2</version>
+  <version>1.1.0</version>
   <scope>test</scope>
 </dependency>
 ```

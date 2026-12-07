@@ -8,11 +8,15 @@ on:
 
 jobs:
   build:
-    name: Build & Test (Java ${{ matrix.java }})
+    name: Build & Test (Java ${{ matrix.java }}, ${{ matrix.junit.name }})
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         java: [ '21' ]
+        junit:
+          - { name: 'JUnit 6.1.3', args: '' }
+          - { name: 'JUnit 5.10.0', args: '-Djunit5.version=5.10.0 -Djunit.platform.version=1.10.0' }
 
     steps:
       - name: Checkout
@@ -26,4 +30,4 @@ jobs:
           cache: maven
 
       - name: Build, test, check formatting
-        run: mvn --batch-mode verify fmt:check -P '!release'
+        run: mvn --batch-mode verify fmt:check -P '!release' ${{ matrix.junit.args }}

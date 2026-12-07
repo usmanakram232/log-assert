@@ -11,6 +11,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.1.0] — 2026-12-07
+
+### Changed
+- Dependencies: JUnit 5.11.3 → 6.1.3, JBoss Log Manager 3.0.6.Final → 3.2.2.Final,
+  SLF4J 2.0.16 → 2.0.20. `junit-platform-launcher` now follows `${junit.platform.version}`.
+- JUnit 5.10+ and 6.x are both supported. Verified in both directions: compiled on 5.11 and run on
+  6.1, compiled on 6.1 and run on 5.10.0.
+- Build plugins bumped to latest (compiler, enforcer, surefire, source, javadoc, release, gpg,
+  central-publishing, fmt)
+
+### Added
+- CI matrix leg that runs the suite on JUnit 5.10.0 / Platform 1.10.0 alongside 6.1.3
+
+### Removed
+- Optional `quarkus-junit5` dependency. Nothing in `src/` imports `io.quarkus`, and Quarkus 4's
+  `quarkus-junit` registers a JUnit launcher interceptor that needs `QuarkusClassLoader` and crashes
+  the surefire fork when its transitives are excluded. Docs now state Quarkus 3.x and 4.x support;
+  verified with `@QuarkusTest` on Quarkus 4.0.1 (published 1.0.2 works there too).
+
+---
+
 ## [1.0.2] — 2026-06-20
 
 ### Added

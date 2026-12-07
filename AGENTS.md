@@ -137,8 +137,9 @@ Facts that are easy to break and expensive to rediscover:
 | 12 | **Never silently swallow exceptions** — propagate as `LogCaptorConfigurationException` with a diagnostic message. |
 
 Do not add any dependency that is not `optional` or `test` scope without explicit approval.
-`slf4j-api` is the only hard runtime dependency; assertj, junit-jupiter-api, jboss-logmanager,
-and quarkus-junit5 are all `<optional>true</optional>` because users supply them.
+`slf4j-api` is the only hard runtime dependency; assertj, junit-jupiter-api, and jboss-logmanager
+are `<optional>true</optional>` because users supply them. There is no Quarkus dependency:
+Quarkus users bring their own `quarkus-junit` (`quarkus-junit5` before 3.31).
 
 ---
 
